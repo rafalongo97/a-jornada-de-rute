@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obrigado! — A Jornada de Rute</title>
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1786435605586246');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1786435605586246&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Rastreamento de Compra (Purchase) do Pixel da Meta -->
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Tenta capturar dados da URL para simular o valor real da compra (ex: ?value=29.90&currency=BRL)
+        const params = new URLSearchParams(window.location.search);
+        const purchaseValue = parseFloat(params.get('value')) || 29.90;
+        const purchaseCurrency = params.get('currency') || 'BRL';
+        const productName = params.get('product') || 'A Jornada de Rute - Plano Premium';
+
+        const purchaseData = {
+            value: purchaseValue,
+            currency: purchaseCurrency,
+            content_name: productName,
+            event_source_url: window.location.href
+        };
+
+        if (typeof fbq === 'function') {
+            fbq('track', 'Purchase', purchaseData);
+            console.log('[Meta Pixel] Compra (Purchase) rastreada com sucesso:', purchaseData);
+        } else {
+            console.warn('[Meta Pixel - Simulação] Compra (Purchase) simulada no console:', purchaseData);
+        }
+    });
+    </script>
+    
+    <style>
+        .obrigado-section {
+            background-color: var(--color-plum-deep);
+            color: var(--color-text-light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+        .obrigado-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: var(--glass-backdrop);
+            border-radius: 24px;
+            padding: 4rem 2rem;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--color-gold-base);
+        }
+        .obrigado-icon {
+            font-size: 4rem;
+            color: var(--color-gold-base);
+            margin-bottom: 1.5rem;
+        }
+        .obrigado-title {
+            font-size: 2.5rem;
+            color: var(--color-bg-white);
+            margin-bottom: 1rem;
+        }
+        .obrigado-text {
+            font-size: 1.05rem;
+            color: var(--color-text-muted-light);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        .obrigado-steps {
+            background-color: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: left;
+            margin-bottom: 2.5rem;
+        }
+        .obrigado-steps h3 {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--color-gold-base);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+        .obrigado-steps ol {
+            padding-left: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+    </style>
+</head>
+<body>
+
+    <section class="obrigado-section">
+        <div class="obrigado-card">
+            <div class="obrigado-icon">🕊️</div>
+            <h1 class="obrigado-title">Sua Compra foi Confirmada!</h1>
+            <p class="obrigado-text">
+                Parabéns pela sua decisão de iniciar a <strong>Jornada de Rute</strong>. Este é o primeiro passo de um lindo reencontro com a sua força, fé e identidade.
+            </p>
+
+            <div class="obrigado-steps">
+                <h3>Próximos Passos Importantes:</h3>
+                <ol>
+                    <li><strong>Verifique seu E-mail:</strong> O link de acesso ao material e todos os seus bônus exclusivos já foram enviados para o e-mail cadastrado na compra.</li>
+                    <li><strong>Olhe na Caixa de Spam / Promoções:</strong> Caso não encontre o e-mail na caixa de entrada em até 5 minutos, verifique suas pastas de Spam ou Promoções.</li>
+                    <li><strong>Faça o Download:</strong> Baixe o arquivo no seu celular, tablet ou computador e comece sua leitura hoje mesmo!</li>
+                </ol>
+            </div>
+
+            <a href="index.html" class="btn btn-secondary">
+                Voltar para a Página Principal
+            </a>
+        </div>
+    </section>
+
+</body>
+</html>
